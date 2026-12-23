@@ -3,22 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Bio | Portfolio</title>
+    <title>Cyra Helifax | Helifax Studios</title>
     <link rel="icon" type="image/x-icon" href="logo.ico">   
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <div id="overlay" onclick="startSite()">
-        <div class="overlay-content">
-            <h1 style="text-align: center;">✨</h1>
-            <p style="text-align: center;">Click to Enter Hub</p>
-        </div>
-    </div>
+    <div class="starfield" aria-hidden="true"></div>
+    <main class="universe">
+        <div class="scene-shell">
+            <header class="brand-header">
+                <div class="brand-mark-wrap">
+                    <span class="brand-orbit brand-orbit-one" aria-hidden="true"></span>
+                    <span class="brand-orbit brand-orbit-two" aria-hidden="true"></span>
+                    <img class="brand-mark" src="helifax_studios_loop_v3-ezgif.com-remove-background.gif" alt="Animated Helifax Studios emblem">
+                </div>
+                <div class="brand-copy">
+                    <p class="eyebrow">A little corner of the cosmos</p>
+                    <h1>Cyra Helifax <span aria-hidden="true">✦</span></h1>
+                    <p class="tagline">Student pilot <span>·</span> 3D artist <span>·</span> Gamer</p>
+                    <button class="listen-cta" type="button" onclick="startSite()"><span aria-hidden="true">♫</span> Listen to the soundtrack</button>
+                </div>
+                <div id="status-bubble" class="status-bubble" role="status" aria-live="polite">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span class="status-text">Loading status...</span>
+                </div>
+            </header>
 
-    <div id="player" class="mini-player">
-        <img id="track-art" src="art1.png" alt="Art" onerror="this.src='https://via.placeholder.com/45/000000/FFFFFF?text=ART'">
+            <nav class="orb-nav" aria-label="Explore Helifax Studios">
+                <button class="nav-orb orb-about" type="button" data-section="about" aria-controls="about" aria-expanded="false" onclick="toggleSection('about')">
+                    <span class="orb-symbol" aria-hidden="true">☾</span>
+                    <span class="orb-title">About me</span>
+                    <span class="orb-caption">A little context</span>
+                </button>
+                <button class="nav-orb orb-projects" type="button" data-section="projects" aria-controls="projects" aria-expanded="false" onclick="toggleSection('projects')">
+                    <span class="orb-symbol" aria-hidden="true">✧</span>
+                    <span class="orb-title">Creative work</span>
+                    <span class="orb-caption">Stories &amp; worlds</span>
+                </button>
+                <button class="nav-orb orb-updates" id="blog-toggle-btn" type="button" aria-controls="updates-panel" aria-expanded="false" onclick="toggleUpdatesPanel()">
+                    <span class="orb-symbol" aria-hidden="true">⌁</span>
+                    <span class="orb-title">Updates</span>
+                    <span class="orb-caption">Notes from orbit</span>
+                </button>
+                <button class="nav-orb orb-contact" type="button" data-section="contact" aria-controls="contact" aria-expanded="false" onclick="toggleSection('contact')">
+                    <span class="orb-symbol" aria-hidden="true">✉</span>
+                    <span class="orb-title">Contact</span>
+                    <span class="orb-caption">Find me elsewhere</span>
+                </button>
+            </nav>
+
+            <section class="section-panel" aria-label="Selected section">
+                <div id="about" class="content-box" hidden>
+                    <div class="section-heading">
+                        <span class="section-kicker">The person behind the stars</span>
+                        <h2>About me</h2>
+                    </div>
+                    <div class="about-content">
+                        <img class="profile-pic" src="profile.png" alt="Portrait of Cyra Helifax">
+                        <div>
+                            <p>I'm a <strong>student pilot</strong> pursuing a PPL with long-term goals for <strong>United Airlines</strong>. I'm currently a construction truck driver and laborer.</p>
+                            <p>I'm 20 years of age and not looking for a relationship!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="projects" class="content-box" hidden>
+                    <div class="section-heading">
+                        <span class="section-kicker">Imagination in progress</span>
+                        <h2>Creative work</h2>
+                    </div>
+                    <div class="project-list">
+                        <article class="project-note">
+                            <span class="project-index">01</span>
+                            <div><h3>Yunari and the Stars</h3><p>A fiction book in progress, following a story among the stars.</p></div>
+                            <span class="project-kind">Writing</span>
+                        </article>
+                        <article class="project-note">
+                            <span class="project-index">02</span>
+                            <div><h3>Blender worlds</h3><p>Exploring 3D modeling and bringing imagined places to life.</p></div>
+                            <span class="project-kind">3D art</span>
+                        </article>
+                    </div>
+                </div>
+
+                <div id="contact" class="content-box" hidden>
+                    <div class="section-heading">
+                        <span class="section-kicker">Signals welcome</span>
+                        <h2>Find me elsewhere</h2>
+                    </div>
+                    <div class="contact-grid">
+                        <a href="https://www.roblox.com/users/120940577/profile" target="_blank" rel="noopener noreferrer" class="contact-btn">Roblox <span aria-hidden="true">↗</span></a>
+                        <a href="https://www.instagram.com/cyro.helifax/" target="_blank" rel="noopener noreferrer" class="contact-btn">Instagram <span aria-hidden="true">↗</span></a>
+                        <a href="https://steamcommunity.com/id/cyrahelifax/" target="_blank" rel="noopener noreferrer" class="contact-btn">Steam <span aria-hidden="true">↗</span></a>
+                        <button class="contact-btn" type="button" onclick="copyDiscord()">Discord <span aria-hidden="true">✦</span></button>
+                    </div>
+                </div>
+            </section>
+            <p class="scene-hint"><span aria-hidden="true">✦</span> Choose a little world to explore <span aria-hidden="true">✦</span></p>
+        </div>
+
+        <aside id="updates-panel" class="updates-panel hidden-panel" aria-labelledby="updates-title" aria-hidden="true">
+            <button class="panel-close" type="button" aria-label="Close updates" onclick="toggleUpdatesPanel()">×</button>
+            <header class="updates-header">
+                <p class="section-kicker">The signal log</p>
+                <h2 id="updates-title">Notes from orbit</h2>
+                <p>Recent thoughts, activity, and little transmissions.</p>
+            </header>
+
+            <div class="feed-section">
+                <h3>Previous statuses</h3>
+                <ul id="history-container" class="history-list"></ul>
+            </div>
+            <div class="feed-section">
+                <h3>Blog updates</h3>
+                <div id="blog-container"></div>
+            </div>
+            <div class="feed-section">
+                <h3>Comments &amp; mentions</h3>
+                <div id="comments-container"></div>
+            </div>
+        </aside>
+    </main>
+
+    <div id="player" class="mini-player" aria-label="Music player" hidden>
+        <img id="track-art" src="art1.png" alt="Current track artwork">
         <div class="track-info">
             <div id="track-name">Loading...</div>
             <div id="track-artist">Artist</div>
@@ -26,20 +136,21 @@
         
         <div class="controls-wrapper">
             <div class="controls">
-                <button id="play-pause-btn" onclick="togglePlay()">
-                    <svg id="play-icon" viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z"/></svg>
+                <button id="play-pause-btn" type="button" aria-label="Play music" onclick="togglePlay()">
+                    <svg id="play-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z"/></svg>
                     <svg id="pause-icon" style="display:none;" viewBox="0 0 24 24" width="22" height="22"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
                 </button>
 
-                <button id="skip-btn" onclick="nextTrack()">
-                    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                <button id="skip-btn" type="button" aria-label="Skip to next track" onclick="nextTrack()">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
                 </button>
                 
                 <div class="volume-wrapper">
-                    <button id="vol-btn" onclick="toggleVolume()">
-                        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                    <button id="vol-btn" type="button" aria-label="Adjust volume" aria-controls="volume-popup" aria-expanded="false" onclick="toggleVolume()">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
                     </button>
-                    <div id="volume-popup" class="volume-popup">
+                    <div id="volume-popup" class="volume-popup" aria-hidden="true" hidden>
+                        <label class="sr-only" for="volume-slider">Volume</label>
                         <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5" oninput="changeVolume(this.value)">
                     </div>
                 </div>
@@ -48,83 +159,7 @@
         <audio id="main-audio" preload="auto"></audio>
     </div>
 
-    <div class="master-viewport-center">
-        <div class="master-hub-wrapper">
-            
-            <div id="main-profile-card" class="container">
-                <header>
-                    <div class="profile-container">
-                        <div id="status-bubble" class="status-bubble">✨ Loading...</div>
-                        <div class="profile-pic">
-                            <img src="profile.png" alt="Profile" onerror="this.src='https://via.placeholder.com/90'">
-                        </div>
-                    </div>
-                    <h1>Cyra Helifax &lt;3</h1>
-                    <p class="tagline">Student Pilot • 3D Artist • Gamer</p>
-                </header>
-
-                <nav class="links">
-                    <button id="blog-toggle-btn" class="link-card highlight-card" onclick="toggleUpdatesPanel()">📰 View Blog & Updates</button>
-
-                    <button class="link-card" onclick="toggleSection('about')">✨ About Me</button>
-                    <div id="about" class="content-box">
-                        <div class="content-inner">
-                            <p>I'm a <strong>student pilot</strong> pursuing a PPL with long-term goals for <strong>United Airlines</strong>. I'm currently a construction truck driver & laborer.</p>
-                            <p style="margin-top: 8px;">I'm 20 years of age and not looking for a relationship!</p>
-                        </div>
-                    </div>
-
-                    <button class="link-card" onclick="toggleSection('projects')">🚀 Creative Work</button>
-                    <div id="projects" class="content-box">
-                        <div class="content-inner">
-                            <p>Specializing in <strong>3D modeling</strong> in Blender 5.0.1 and fiction writing. Currently working on Yunari and The Stars, a book of mine.</p>
-                        </div>
-                    </div>
-
-                    <button class="link-card" onclick="toggleSection('contact')">📩 Contact</button>
-                    <div id="contact" class="content-box">
-                        <div class="content-inner">
-                            <div class="contact-grid">
-                                <a href="https://www.roblox.com/users/120940577/profile" target="_blank" class="contact-btn">Roblox</a>
-                                <a href="https://www.instagram.com/cyro.helifax/" target="_blank" class="contact-btn">Instagram</a>
-                                <a href="https://steamcommunity.com/id/cyrahelifax/" target="_blank" class="contact-btn">Steam</a>
-                                <button class="contact-btn" onclick="copyDiscord()">Discord</button>
-                            </div>
-                        </div>
-                    </div>
-                </nav>
-            </div>
-
-            <div id="updates-panel" class="container wide-layout hidden-panel">
-                <header style="margin-bottom: 20px;">
-                    <h1>Logs & Activity Feed</h1>
-                    <p style="color: #777; font-size: 0.9rem;">Real-time feed managed via my desktop workflow application</p>
-                </header>
-
-                <div class="feed-section">
-                    <h2>Previous Statuses</h2>
-                    <ul id="history-container" class="history-list"></ul>
-                </div>
-
-                <div class="feed-section">
-                    <h2>Blog Updates</h2>
-                    <div id="blog-container"></div>
-                </div>
-
-                <div class="feed-section">
-                    <h2>Comments & Mentions</h2>
-                    <div id="comments-container"></div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-    <div class="global-footer-container">
-        <div class="footer-bubble">
-            <span>2026 &copy; Helifax Studios</span>
-        </div>
-    </div>
+    <footer class="global-footer-container">2026 &copy; Helifax Studios</footer>
 
     <script>
         const playlist = [
@@ -157,7 +192,7 @@
                 cachedDataPayload = await response.json();
                 renderInteractiveSiteInterface();
             } catch (err) {
-                document.getElementById('status-bubble').innerText = "💤 Offline";
+                document.querySelector('#status-bubble .status-text').innerText = "💤 Offline";
                 console.error("Data pipeline sync issue: ", err);
             }
         }
@@ -166,7 +201,7 @@
             if (!cachedDataPayload) return;
 
             // 1. Render Live Status Box Header Text
-            document.getElementById('status-bubble').innerText = cachedDataPayload.currentStatus || "No live status";
+            document.querySelector('#status-bubble .status-text').innerText = cachedDataPayload.currentStatus || "No live status";
 
             // 2. Render Previous Status Logs Framework Elements
             const historyContainer = document.getElementById('history-container');
@@ -259,21 +294,23 @@
         function toggleUpdatesPanel() {
             const panel = document.getElementById('updates-panel');
             const toggleBtn = document.getElementById('blog-toggle-btn');
-            
-            if (panel.classList.contains('hidden-panel')) {
-                panel.classList.remove('hidden-panel');
-                toggleBtn.innerText = "📰 Close Blog & Updates";
-            } else {
-                panel.classList.add('hidden-panel');
-                toggleBtn.innerText = "📰 View Blog & Updates";
-            }
+            const isOpening = panel.classList.contains('hidden-panel');
+            panel.classList.toggle('hidden-panel', !isOpening);
+            panel.setAttribute('aria-hidden', String(!isOpening));
+            toggleBtn.setAttribute('aria-expanded', String(isOpening));
+            if (!isOpening) toggleBtn.focus();
         }
 
         function toggleSection(sectionId) {
             const sections = document.querySelectorAll('.content-box');
+            const target = document.getElementById(sectionId);
+            const isOpening = target.hidden;
+
             sections.forEach(s => {
-                if (s.id === sectionId) s.classList.toggle('active');
-                else s.classList.remove('active');
+                s.hidden = s.id !== sectionId || !isOpening;
+            });
+            document.querySelectorAll('.nav-orb[data-section]').forEach(button => {
+                button.setAttribute('aria-expanded', String(button.dataset.section === sectionId && isOpening));
             });
         }
 
@@ -288,30 +325,46 @@
 
         function togglePlay() {
             if (audio.paused) {
-                audio.play();
-                playIcon.style.display = "none";
-                pauseIcon.style.display = "block";
+                audio.play().catch(err => console.log("Playback interaction waiting.", err));
             } else {
                 audio.pause();
-                playIcon.style.display = "block";
-                pauseIcon.style.display = "none";
             }
+        }
+
+        function updatePlaybackControls() {
+            const isPlaying = !audio.paused;
+            playIcon.style.display = isPlaying ? "none" : "block";
+            pauseIcon.style.display = isPlaying ? "block" : "none";
+            document.getElementById("play-pause-btn").setAttribute("aria-label", isPlaying ? "Pause music" : "Play music");
         }
 
         function nextTrack() {
             currentTrack = (currentTrack + 1) % playlist.length;
             loadTrack(currentTrack);
             audio.play().then(() => {
-                playIcon.style.display = "none";
-                pauseIcon.style.display = "block";
+                updatePlaybackControls();
             }).catch(err => console.log("Playback interaction waiting."));
         }
 
-        function toggleVolume() { volPopup.classList.toggle('show'); }
+        function toggleVolume() {
+            const isOpening = volPopup.hidden;
+            if (isOpening) {
+                volPopup.hidden = false;
+                requestAnimationFrame(() => volPopup.classList.add('show'));
+            } else {
+                volPopup.classList.remove('show');
+                volPopup.hidden = true;
+            }
+            volPopup.setAttribute('aria-hidden', String(!isOpening));
+            document.getElementById('vol-btn').setAttribute('aria-expanded', String(isOpening));
+        }
 
         window.addEventListener('click', function(e) {
             if (!document.querySelector('.volume-wrapper').contains(e.target)) {
                 volPopup.classList.remove('show');
+                volPopup.hidden = true;
+                volPopup.setAttribute('aria-hidden', 'true');
+                document.getElementById('vol-btn').setAttribute('aria-expanded', 'false');
             }
         });
 
@@ -320,26 +373,44 @@
         }
 
         async function startSite() {
-            document.getElementById("overlay").classList.add('fade-out');
-            loadTrack(currentTrack);
-            changeVolume(0.5);
+            const player = document.getElementById("player");
+            if (!player.classList.contains('visible')) {
+                loadTrack(currentTrack);
+                changeVolume(0.5);
+                player.hidden = false;
+                requestAnimationFrame(() => player.classList.add('visible'));
+            }
 
             try {
                 await audio.play();
-                playIcon.style.display = "none";
-                pauseIcon.style.display = "block";
+                updatePlaybackControls();
             } catch (err) {
-                console.log("Audio interaction hook waiting.");
+                console.log("Audio playback is unavailable.", err);
             }
-            
-            document.getElementById("player").classList.add('visible');
-            setTimeout(() => { document.getElementById("overlay").style.display = "none"; }, 500);
         }
 
+        audio.addEventListener('play', updatePlaybackControls);
+        audio.addEventListener('pause', updatePlaybackControls);
         audio.onended = () => { nextTrack(); };
         function copyDiscord() { alert("Copied Discord Username!"); }
 
         window.addEventListener('DOMContentLoaded', loadLiveStatusAndFeed);
+
+        const scene = document.querySelector('.scene-shell');
+        const canParallax = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+            && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (canParallax) {
+            window.addEventListener('pointermove', event => {
+                const offsetX = (event.clientX / window.innerWidth - 0.5) * -8;
+                const offsetY = (event.clientY / window.innerHeight - 0.5) * -8;
+                scene.style.setProperty('--pointer-x', `${offsetX.toFixed(1)}px`);
+                scene.style.setProperty('--pointer-y', `${offsetY.toFixed(1)}px`);
+            }, { passive: true });
+            document.addEventListener('pointerleave', () => {
+                scene.style.setProperty('--pointer-x', '0px');
+                scene.style.setProperty('--pointer-y', '0px');
+            });
+        }
     </script>
 </body>
 </html>
